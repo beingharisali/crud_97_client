@@ -21,7 +21,9 @@ function Users() {
     fetchUsers();
   }, []);
   async function deleteUser(id) {
-    const res = await axios.delete(`${process.env.API_URL}/api/v1/users/${id}`);
+    const res = await axios.delete(
+      `${import.meta.env.VITE_API_URL}/api/v1/users/${id}`,
+    );
     const singleUser = users.filter((mereUser) => mereUser._id !== id);
     setUsers(singleUser);
     toast.success("User deleted successfully");
