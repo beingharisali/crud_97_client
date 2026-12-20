@@ -23,10 +23,7 @@ function EditUser() {
   }
   async function submitHandler(e) {
     e.preventDefault();
-    await axios.patch(
-      `https://crud-97-server.onrender.com/api/v1/users/${params.id}`,
-      user,
-    );
+    await axios.patch(`${process.env.API_URL}/api/v1/users/${params.id}`, user);
     toast.success("User has been updated successfully");
     setUser({
       firstName: "",
@@ -38,7 +35,7 @@ function EditUser() {
   }
   async function getSingleUser() {
     const res = await axios.get(
-      `https://crud-97-server.onrender.com/api/v1/users/${params.id}`,
+      `${process.env.API_URL}/api/v1/users/${params.id}`,
     );
     console.log(res.data.user);
     setUser(res.data.user);

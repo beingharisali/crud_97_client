@@ -21,7 +21,7 @@ function Create() {
   }
   async function submitHandler(e) {
     e.preventDefault();
-    await axios.post(`https://crud-97-server.onrender.com/api/v1/create`, user);
+    await axios.post(`${process.env.API_URL}/api/v1/create`, user);
     console.log("Data has been saved in the database");
     toast.success("User has been created successfully");
     setUser({
