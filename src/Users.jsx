@@ -12,7 +12,7 @@ function Users() {
     // const data = await res.json();
     // console.log(data.users);
     const data = await axios.get(
-      "https://crud-97-server.onrender.com/api/v1/users",
+      `${import.meta.env.VITE_API_URL}/api/v1/users`,
     );
     console.log(data.data.users);
     setUsers(data.data.users);
